@@ -12,7 +12,18 @@ def save_password():
     print("Password saved successfully!")
 
 def get_password():
-    pass
+    website = input("Enter website: ")
+
+    with open(FILE_NAME, "r") as f:
+        for line in f: 
+            if website in line: # checking website in line(not word by word, here whole line is a string)
+                password = line.strip().split("<||>")[1] # strip() removes blank spaces from both ends in a line which also include "\n" like characters and split() break the words amd convert them into list
+                pyperclip.copy(password)
+
+                print("Password copied to clipboard!")
+                break
+        else:
+            print("Website not found.")
 
 def main():
     while True:
