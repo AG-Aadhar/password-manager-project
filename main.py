@@ -3,7 +3,13 @@ import pyperclip
 FILE_NAME = "password.txt"
 
 def save_password():
-    pass
+    website = input("Enter the website: ")
+    password = input("Enter the password: ")
+
+    with open(FILE_NAME, "a") as file:
+        file.write(f"{website} <||> {password}\n")
+
+    print("Password saved successfully!")
 
 def get_password():
     pass
